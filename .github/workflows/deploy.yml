@@ -1,0 +1,31 @@
+name: Desplegar Landing Page a GitHub Pages
+
+on:
+  push:
+    branches: ["main"] # Se ejecutará cada vez que subas código a la rama main
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Instalar dependencias
+        run: cd app && npm install
+
+      - name: Compilar el proyecto (Vite)
+        run: cd app && npm run build
+
+      - name: Desplegar a GitHub Pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./app/dist # Apunta a la carpeta que Vite genera
